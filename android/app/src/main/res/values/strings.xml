@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ProntoFix</string>
+    <string name="accessibility_service_label">ProntoFix Remote Control</string>
+    <string name="accessibility_service_description">Allows an explicitly authorized ProntoFix remote support operator to perform touch, scroll, and navigation gestures on this device during an active session.</string>
+</resources>

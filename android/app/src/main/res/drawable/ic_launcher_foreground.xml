@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="19.55"
+        android:translateY="20.21"
+        android:scaleX="0.132"
+        android:scaleY="0.132">
+        <!-- Architectural open-loop P in warm signal amber (same as desktop icon.svg) -->
+        <path
+            android:pathData="M156,120 L292,120 A88,88 0 0,1 292,296 L248,296 Q236,296 236,284 L236,248 Q236,236 248,236 L290,236 A28,28 0 0,0 290,180 L214,180 Q206,180 206,188 L206,378 Q206,392 192,392 L156,392 Q142,392 142,378 L142,134 Q142,120 156,120 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="142"
+                    android:startY="120"
+                    android:endX="380"
+                    android:endY="392">
+                    <item android:offset="0" android:color="#FFFBBF24" />
+                    <item android:offset="0.55" android:color="#FFF59E0B" />
+                    <item android:offset="1" android:color="#FFD97706" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Precision white anchor bar -->
+        <path
+            android:fillColor="#FFF8FAFC"
+            android:pathData="M249,338 L359,338 Q372,338 372,351 L372,379 Q372,392 359,392 L249,392 Q236,392 236,379 L236,351 Q236,338 249,338 Z" />
+    </group>
+</vector>
