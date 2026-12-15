@@ -2,7 +2,7 @@
 
 Versión móvil nativa de **ProntoFix** para Android, 100% compatible con el servidor de señalización (`prontofix/server/index.js`) y la aplicación de escritorio (Windows / Linux / Web).
 
-Desarrollada por **Mako Luciano** — [makotech.ch](https://makotech.ch)
+Desarrollada por [makotech.ch](https://makotech.ch)
 
 ---
 

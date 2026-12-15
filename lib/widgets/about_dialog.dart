@@ -58,7 +58,7 @@ void showAboutProntoFixDialog(
             ),
             child: Column(
               children: [
-                _InfoRow(label: t['authorLabel'] ?? '', value: 'Mako Luciano'),
+                _InfoRow(label: t['authorLabel'] ?? '', value: 'MakoTech'),
                 const SizedBox(height: 6),
                 InkWell(
                   onTap: () => launchUrl(
