@@ -12,12 +12,16 @@ class HomeView extends StatefulWidget {
     required this.roomInputController,
     required this.joinPasswordController,
     required this.hostPasswordController,
+    this.linkedTicket = '',
+    this.onClearLinkedTicket,
   });
 
   final RemoteSessionController controller;
   final TextEditingController roomInputController;
   final TextEditingController joinPasswordController;
   final TextEditingController hostPasswordController;
+  final String linkedTicket;
+  final VoidCallback? onClearLinkedTicket;
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -57,6 +61,8 @@ class _HomeViewState extends State<HomeView> {
           controller: c,
           roomInputController: widget.roomInputController,
           joinPasswordController: widget.joinPasswordController,
+          linkedTicket: widget.linkedTicket,
+          onClearLinkedTicket: widget.onClearLinkedTicket,
           t: t,
         );
         final shareCard = _ShareCard(
@@ -103,12 +109,16 @@ class _ConnectCard extends StatelessWidget {
     required this.controller,
     required this.roomInputController,
     required this.joinPasswordController,
+    this.linkedTicket = '',
+    this.onClearLinkedTicket,
     required this.t,
   });
 
   final RemoteSessionController controller;
   final TextEditingController roomInputController;
   final TextEditingController joinPasswordController;
+  final String linkedTicket;
+  final VoidCallback? onClearLinkedTicket;
   final Map<String, String> t;
 
   @override
@@ -167,6 +177,49 @@ class _ConnectCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 20),
+              if (linkedTicket.isNotEmpty) ...[
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.amber.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppColors.amber.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.confirmation_number_outlined,
+                          size: 16, color: AppColors.amberLight),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'TicketsFix · $linkedTicket',
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.amberLight,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                      if (onClearLinkedTicket != null)
+                        InkWell(
+                          onTap: onClearLinkedTicket,
+                          borderRadius: BorderRadius.circular(10),
+                          child: const Padding(
+                            padding: EdgeInsets.all(4),
+                            child: Icon(Icons.close,
+                                size: 14, color: AppColors.textMuted),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
               Text(
                 (t['codeLabel'] ?? '').toUpperCase(),
                 style: const TextStyle(

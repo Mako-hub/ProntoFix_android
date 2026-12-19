@@ -21,6 +21,8 @@ Desarrollada por [makotech.ch](https://makotech.ch)
   - Comunicación directa por WebRTC DataChannel (archivos hasta 50 MB), guardado directo en `Downloads/ProntoFix/` y botón para compartir.
 - **Libreta de Contactos (Compatible JSON v2 con Escritorio):**
   - Pestañas **Todos**, **Favoritos**, **Recientes** y **Papelera**, estado en línea, etiquetas, OS, búsqueda, importar y exportar JSON v2.
+- **Integración TicketsFix (Deep Linking):**
+  - Manejo de enlaces `prontofix://connect/<id>?ticket=<ref>` para rellenar automáticamente el ID del equipo y mostrar la referencia del ticket vinculado.
 - **Multilingüe:** Español, English, Deutsch e Italiano (automático o manual).
 
 ---

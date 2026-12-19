@@ -3,6 +3,7 @@ package com.prontofix.prontofix_android
 import android.content.ContentValues
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
@@ -25,6 +26,45 @@ class MainActivity : FlutterActivity() {
     private var remoteInputEnabled = false
     private var eventSink: EventChannel.EventSink? = null
     private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingDeepLink: Map<String, String>? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        pendingDeepLink = parseDeepLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val link = parseDeepLink(intent)
+        if (link != null) {
+            pendingDeepLink = link
+            mainHandler.post {
+                flutterEngine?.dartExecutor?.binaryMessenger?.let { messenger ->
+                    MethodChannel(messenger, METHOD_CHANNEL).invokeMethod("onDeepLink", link)
+                }
+            }
+        }
+    }
+
+    private fun parseDeepLink(intent: Intent?): Map<String, String>? {
+        val uri = intent?.data ?: return null
+        if (uri.scheme?.lowercase() != "prontofix") return null
+        if (uri.host?.lowercase() != "connect") return null
+
+        val pathSegment = uri.lastPathSegment ?: ""
+        val rawId = if (pathSegment.isNotEmpty()) pathSegment else (uri.getQueryParameter("id") ?: "")
+        val digits = rawId.filter { it.isDigit() }
+        if (digits.length != 9) return null
+
+        val ticket = uri.getQueryParameter("ticket")?.trim() ?: ""
+        val safeTicket = if (Regex("^[A-Za-z0-9_\\-]{1,32}$").matches(ticket)) ticket else ""
+
+        return mapOf(
+            "roomId" to digits,
+            "ticket" to safeTicket
+        )
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -52,6 +92,12 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, METHOD_CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
+                    "deepLink.consume" -> {
+                        val link = pendingDeepLink
+                        pendingDeepLink = null
+                        result.success(link)
+                    }
+
                     "identity.available" -> result.success(identityManager.isAvailable())
                     "identity.get" -> result.success(identityManager.getOrCreate())
                     "identity.regenerate" -> result.success(identityManager.regenerate())

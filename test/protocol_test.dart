@@ -59,5 +59,31 @@ void main() {
       expect(AppTranslations.resolveLanguage('auto', 'fr_FR'), 'es');
       expect(AppTranslations.resolveLanguage('it', 'en_US'), 'it');
     });
+
+    test('parseProntoFixUri parses TicketsFix deep links cleanly', () {
+      final validPath =
+          parseProntoFixUri('prontofix://connect/123456789?ticket=TK-1001');
+      expect(validPath, isNotNull);
+      expect(validPath!.roomId, '123456789');
+      expect(validPath.ticket, 'TK-1001');
+
+      final validQuery =
+          parseProntoFixUri('prontofix://connect?id=123-456-789&ticket=TICKET_42');
+      expect(validQuery, isNotNull);
+      expect(validQuery!.roomId, '123456789');
+      expect(validQuery.ticket, 'TICKET_42');
+
+      final withoutTicket = parseProntoFixUri('prontofix://connect/987654321');
+      expect(withoutTicket, isNotNull);
+      expect(withoutTicket!.roomId, '987654321');
+      expect(withoutTicket.ticket, '');
+
+      // Invalid schemes or hosts or IDs
+      expect(parseProntoFixUri('https://prontofix.com/connect/123456789'), isNull);
+      expect(parseProntoFixUri('prontofix://other/123456789'), isNull);
+      expect(parseProntoFixUri('prontofix://connect/12345'), isNull);
+      expect(parseProntoFixUri(null), isNull);
+      expect(parseProntoFixUri(''), isNull);
+    });
   });
 }

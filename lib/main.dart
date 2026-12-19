@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'core/native_bridge.dart';
 import 'models/session_models.dart';
 import 'services/remote_session_controller.dart';
 import 'widgets/about_dialog.dart';
@@ -51,12 +52,33 @@ class _ProntoFixHomePageState extends State<ProntoFixHomePage> {
   final TextEditingController _roomInputController = TextEditingController();
   final TextEditingController _joinPasswordController = TextEditingController();
   final TextEditingController _hostPasswordController = TextEditingController();
+  String _linkedTicket = '';
 
   @override
   void initState() {
     super.initState();
     final locale = PlatformDispatcher.instance.locale.languageCode;
     _controller.initialize(locale);
+    NativeBridge.setDeepLinkHandler(_applyDeepLink);
+    NativeBridge.consumeInitialDeepLink().then((link) {
+      if (link != null && mounted) {
+        _applyDeepLink(link);
+      }
+    });
+  }
+
+  void _applyDeepLink(Map<String, String> link) {
+    final roomId = link['roomId'] ?? '';
+    final ticket = link['ticket'] ?? '';
+    if (roomId.length != 9) return;
+
+    final formatted =
+        '${roomId.substring(0, 3)} ${roomId.substring(3, 6)} ${roomId.substring(6)}';
+    setState(() {
+      _roomInputController.text = formatted;
+      _linkedTicket = ticket;
+    });
+    _controller.clearError();
   }
 
   @override
@@ -108,6 +130,10 @@ class _ProntoFixHomePageState extends State<ProntoFixHomePage> {
                         roomInputController: _roomInputController,
                         joinPasswordController: _joinPasswordController,
                         hostPasswordController: _hostPasswordController,
+                        linkedTicket: _linkedTicket,
+                        onClearLinkedTicket: () {
+                          if (mounted) setState(() => _linkedTicket = '');
+                        },
                       ),
                     SessionMode.host => HostView(controller: _controller),
                     SessionMode.viewer => ViewerView(controller: _controller),

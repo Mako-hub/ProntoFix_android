@@ -81,3 +81,30 @@ String generateRandomDeviceId([Random? random]) {
     y: y.clamp(0.0, 1.0),
   );
 }
+
+/// Parses a deep-link URI formatted as:
+/// `prontofix://connect/<9-digit-id>?ticket=<ref>` or `prontofix://connect?id=<9-digit-id>&ticket=<ref>`
+/// Returns `(roomId, ticket)` or `null` if invalid.
+({String roomId, String ticket})? parseProntoFixUri(String? raw) {
+  if (raw == null || raw.trim().isEmpty) return null;
+  try {
+    final uri = Uri.parse(raw.trim());
+    if (uri.scheme.toLowerCase() != 'prontofix') return null;
+    if (uri.host.toLowerCase() != 'connect') return null;
+
+    final pathSegment =
+        uri.pathSegments.isNotEmpty ? uri.pathSegments.first : '';
+    final rawId =
+        pathSegment.isNotEmpty ? pathSegment : (uri.queryParameters['id'] ?? '');
+    final digits = rawId.replaceAll(RegExp(r'\D'), '');
+    if (digits.length != 9) return null;
+
+    final rawTicket = (uri.queryParameters['ticket'] ?? '').trim();
+    final safeTicket =
+        RegExp(r'^[A-Za-z0-9_\-]{1,32}$').hasMatch(rawTicket) ? rawTicket : '';
+
+    return (roomId: digits, ticket: safeTicket);
+  } catch (_) {
+    return null;
+  }
+}

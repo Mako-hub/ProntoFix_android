@@ -173,4 +173,24 @@ class NativeBridge {
       return null;
     }
   }
+
+  static Future<Map<String, String>?> consumeInitialDeepLink() async {
+    try {
+      final raw = await _channel.invokeMethod<Map<Object?, Object?>>('deepLink.consume');
+      if (raw == null) return null;
+      return raw.map((k, v) => MapEntry(k.toString(), v?.toString() ?? ''));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static void setDeepLinkHandler(void Function(Map<String, String> link) handler) {
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'onDeepLink' && call.arguments is Map) {
+        final raw = call.arguments as Map;
+        final map = raw.map((k, v) => MapEntry(k.toString(), v?.toString() ?? ''));
+        handler(map);
+      }
+    });
+  }
 }
