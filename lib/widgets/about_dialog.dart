@@ -31,7 +31,7 @@ void showAboutProntoFixDialog(
           ),
           const SizedBox(height: 4),
           const Text(
-            'v1.0.1',
+            'v1.0.2',
             style: TextStyle(
               fontFamily: 'monospace',
               fontSize: 12,
